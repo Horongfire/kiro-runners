@@ -49,6 +49,14 @@
     </div>
   </section>
 
+  <section class="pile" id="pile" aria-labelledby="pileHead">
+    <canvas aria-label="The nine shoes falling into a heap. Grab one and throw it, or tap one to kick it."></canvas>
+    <div class="pile-copy">
+      <h2 id="pileHead">All nine, in a heap.</h2>
+      <p>Grab one and throw it, or tap a shoe to kick it.</p>
+    </div>
+  </section>
+
   <section class="fit" id="fit" aria-labelledby="fitHead">
     <div class="wrap grid">
       <div>
@@ -81,6 +89,8 @@
 </aside>
 <p class="toast" id="toast" role="status"></p>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+<script src="pile.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

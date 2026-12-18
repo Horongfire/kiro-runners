@@ -73,6 +73,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .row .use, .row .wt { color: var(--ink-2); font-size: 15px; }
 .row .price { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* the pile: the nine fall into a heap you can throw around */
+.pile { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: linear-gradient(var(--paper), var(--paper-2)); border-top: 1px solid var(--line); }
+.pile canvas { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); touch-action: pan-y; }
+.pile canvas.over { cursor: grab; }
+.pile canvas.grab { cursor: grabbing; }
+.pile-copy { position: absolute; z-index: 1; left: var(--gutter); top: clamp(80px, 12vh, 120px); max-width: min(40rem, calc(100% - 2 * var(--gutter))); pointer-events: none; }
+.pile-copy h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 6vw, 92px); line-height: 0.95; letter-spacing: -0.03em; overflow-wrap: break-word; min-width: 0; }
+.pile-copy p { margin-top: 12px; color: var(--ink-2); }
+
 /* fitting */
 .fit { padding: 80px 0 140px; }
 .fit .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
