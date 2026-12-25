@@ -1,96 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KIRO Runners, Collection 09</title>
-<meta name="description" content="KIRO Runners: nine running shoes made in Seoul. Spin the collection and pick one. A Perigee Studio concept demo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KIRO, running shoes</title>
+<meta name="description" content="Nine running shoes for one city. Scroll through a single step, two hundred and fourteen milliseconds long.">
+<meta name="theme-color" content="#0a0c13">
+<meta property="og:title" content="KIRO"><meta property="og:description" content="One running step, taken very slowly."><meta property="og:image" content="card.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/schibsted-grotesk-latin-800-normal.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
 </head>
 <body>
-<header class="bar">
-  <a class="mark" href="#top">KIRO</a>
-  <nav aria-label="Main"><a href="#nine">The nine</a><a href="#fit">Fitting</a><a href="https://perigeeweb.com">Perigee</a></nav>
-  <button type="button" class="bag" id="bagBtn">Bag <span id="bagN">0</span></button>
-</header>
-
 <main id="top">
-  <section class="hero" aria-label="Collection 09">
-    <p class="word" aria-hidden="true">KIRO</p>
-    <canvas class="spin" id="spin" aria-label="The nine shoes on a turning cylinder. Drag to spin, click a shoe to open it."></canvas>
-    <div class="fallback" aria-hidden="true"><img src="assets/shoes/nightline.webp" alt="" width="864" height="1152" fetchpriority="high"><img src="assets/shoes/bukhan-low.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/tempo-max.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/euljiro-79.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/cloudbank.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/mono.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/race-flat-02.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/ridge.webp" alt="" width="864" height="1152" loading="lazy"><img src="assets/shoes/first-mile.webp" alt="" width="864" height="1152" loading="lazy"></div>
-    <div class="hero-copy">
-      <h1>Nine shoes for one city.</h1>
-      <p>Running shoes made in Seongsu, Seoul. Spin them, pick one.</p>
-      <a class="btn" href="#nine">See the nine</a>
-    </div>
-    <p class="hint"><b id="facing">01</b>Drag to spin</p>
-  </section>
-
-  <section class="nine" id="nine" aria-labelledby="nineHead">
-    <div class="wrap">
-      <h2 id="nineHead">Collection 09</h2>
-      <p class="lead">One shoe for every kind of run the city asks for, from a night loop of the Han to the ridge above Bukhansan.</p>
-      <ol class="rows" id="rows">
-        <li class="row"><button type="button" data-i="0" data-slug="nightline" data-name="Nightline" data-colour="Navy, reflective piping" data-use="Road at night" data-weight="268" data-drop="8" data-price="165" data-line="Built for the loop under the bridges after work. Silver piping catches every headlight."><img src="assets/shoes/nightline.webp" alt="Nightline, Navy, reflective piping" width="864" height="1152" loading="lazy"><span class="name">Nightline</span><span class="use">Road at night</span><span class="wt">268 g</span><span class="price">$165</span></button></li>
-        <li class="row"><button type="button" data-i="1" data-slug="bukhan-low" data-name="Bukhan Low" data-colour="Sand nubuck, gum lug" data-use="Trail and town" data-weight="390" data-drop="10" data-price="189" data-line="A low hiker that runs. Nubuck upper, a gum sole with lugs for the granite steps of Bukhansan."><img src="assets/shoes/bukhan-low.webp" alt="Bukhan Low, Sand nubuck, gum lug" width="864" height="1152" loading="lazy"><span class="name">Bukhan Low</span><span class="use">Trail and town</span><span class="wt">390 g</span><span class="price">$189</span></button></li>
-        <li class="row"><button type="button" data-i="2" data-slug="tempo-max" data-name="Tempo Max" data-colour="Coral, rocker foam" data-use="Long tempo" data-weight="245" data-drop="6" data-price="175" data-line="A tall rockered sole that rolls you forward when the legs start to go at kilometre twenty."><img src="assets/shoes/tempo-max.webp" alt="Tempo Max, Coral, rocker foam" width="864" height="1152" loading="lazy"><span class="name">Tempo Max</span><span class="use">Long tempo</span><span class="wt">245 g</span><span class="price">$175</span></button></li>
-        <li class="row"><button type="button" data-i="3" data-slug="euljiro-79" data-name="Euljiro 79" data-colour="Lilac and dove suede" data-use="Every day" data-weight="310" data-drop="10" data-price="139" data-line="A 1979 jogger redrawn for alleys full of printers. Suede overlays, soft cream sole."><img src="assets/shoes/euljiro-79.webp" alt="Euljiro 79, Lilac and dove suede" width="864" height="1152" loading="lazy"><span class="name">Euljiro 79</span><span class="use">Every day</span><span class="wt">310 g</span><span class="price">$139</span></button></li>
-        <li class="row"><button type="button" data-i="4" data-slug="cloudbank" data-name="Cloudbank" data-colour="Butter mesh" data-use="Easy days" data-weight="255" data-drop="6" data-price="159" data-line="The softest foam we make, for the slow run the day after the hard one."><img src="assets/shoes/cloudbank.webp" alt="Cloudbank, Butter mesh" width="864" height="1152" loading="lazy"><span class="name">Cloudbank</span><span class="use">Easy days</span><span class="wt">255 g</span><span class="price">$159</span></button></li>
-        <li class="row"><button type="button" data-i="5" data-slug="mono" data-name="Mono" data-colour="Black on black" data-use="Daily road" data-weight="262" data-drop="8" data-price="149" data-line="One colour, no fuss. A knit upper that still looks clean on the subway home."><img src="assets/shoes/mono.webp" alt="Mono, Black on black" width="864" height="1152" loading="lazy"><span class="name">Mono</span><span class="use">Daily road</span><span class="wt">262 g</span><span class="price">$149</span></button></li>
-        <li class="row"><button type="button" data-i="6" data-slug="race-flat-02" data-name="Race Flat 02" data-colour="Rust, carbon plate" data-use="Race day" data-weight="198" data-drop="8" data-price="229" data-line="Thin mesh, a carbon plate, nothing extra. Saved for the morning of the marathon."><img src="assets/shoes/race-flat-02.webp" alt="Race Flat 02, Rust, carbon plate" width="864" height="1152" loading="lazy"><span class="name">Race Flat 02</span><span class="use">Race day</span><span class="wt">198 g</span><span class="price">$229</span></button></li>
-        <li class="row"><button type="button" data-i="7" data-slug="ridge" data-name="Ridge" data-colour="Forest, deep lug" data-use="Trail" data-weight="320" data-drop="6" data-price="179" data-line="Toggle laces and a deep lug for wet roots on the ridge trails north of the city."><img src="assets/shoes/ridge.webp" alt="Ridge, Forest, deep lug" width="864" height="1152" loading="lazy"><span class="name">Ridge</span><span class="use">Trail</span><span class="wt">320 g</span><span class="price">$179</span></button></li>
-        <li class="row"><button type="button" data-i="8" data-slug="first-mile" data-name="First Mile" data-colour="Bone knit, gum sole" data-use="Daily road" data-weight="250" data-drop="8" data-price="155" data-line="Where most people start. A bone knit runner with a gum sole that suits any first mile."><img src="assets/shoes/first-mile.webp" alt="First Mile, Bone knit, gum sole" width="864" height="1152" loading="lazy"><span class="name">First Mile</span><span class="use">Daily road</span><span class="wt">250 g</span><span class="price">$155</span></button></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="pile" id="pile" aria-labelledby="pileHead">
-    <canvas aria-label="The nine shoes falling into a heap. Grab one and throw it, or tap one to kick it."></canvas>
-    <div class="pile-copy">
-      <h2 id="pileHead">All nine, in a heap.</h2>
-      <p>Grab one and throw it, or tap a shoe to kick it.</p>
-    </div>
-  </section>
-
-  <section class="fit" id="fit" aria-labelledby="fitHead">
-    <div class="wrap grid">
-      <div>
-        <h2 id="fitHead">Try them on a treadmill first.</h2>
-        <p>Book half an hour at the studio. We film your stride, you run in three pairs, and you leave with the one that disappears on your foot.</p>
-        <a class="btn btn-fit" href="mailto:fitting@kiro.example">Book a fitting</a>
+  <section class="reel" id="reel" aria-label="One step of a running shoe on a wet street, from the air to the ground and off again">
+    <div class="stage">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <div class="cue start" data-from="-1" data-to="1.1">
+        <h1>One step, very slowly.</h1>
+        <p>KIRO makes nine running shoes for one city. This one is about to land.</p>
+        <button type="button" class="btn" id="play">Take the step</button>
       </div>
-      <dl>
-        <dt>Studio</dt><dd>Seongsu-dong, Seoul (fictional)</dd>
-        <dt>Open</dt><dd>Tuesday to Sunday, by appointment</dd>
-        <dt>Email</dt><dd>fitting@kiro.example</dd>
-      </dl>
+      <p class="cue line" data-from="3.7" data-to="5.4">The knit is open where you sweat and shut where it rains.</p>
+      <p class="cue line" data-from="7.3" data-to="8.6">Rubber only where the road touches.</p>
+      <p class="cue line" data-from="12.3" data-to="14.0">The foam gives four millimetres, then wants them back.</p>
+      <p class="cue line" data-from="15.2" data-to="16.8">It bends where you do.</p>
+      <p class="cue line" data-from="18.7" data-to="20.0">Only four thousand more to the river.</p>
+      <p class="count" aria-hidden="true"><span id="ms">0 ms</span></p>
+      <div class="cue desk" data-from="22.6" data-to="30">
+        <p class="what"><strong id="nm">Zero Hour</strong> <span id="us" role="status">Before sunrise</span></p>
+        <div class="pick" role="group" aria-label="The nine shoes">
+          <button type="button" aria-pressed="false" aria-label="Nightline"></button><button type="button" aria-pressed="false" aria-label="Tempo Max"></button><button type="button" aria-pressed="false" aria-label="Cloudbank"></button><button type="button" aria-pressed="false" aria-label="First Mile"></button><button type="button" aria-pressed="false" aria-label="Race Flat 02"></button><button type="button" aria-pressed="false" aria-label="Ridge"></button><button type="button" aria-pressed="false" aria-label="Mono"></button><button type="button" aria-pressed="false" aria-label="Euljiro 79"></button><button type="button" aria-pressed="true" aria-label="Zero Hour"></button>
+        </div>
+        <p class="tip">Drag the shoe to turn it.</p>
+      </div>
+      <div class="deck"><button type="button" class="stop" id="stop" hidden>Stop here</button></div>
     </div>
   </section>
+  <footer class="after">
+    <p>KIRO is a made-up shoe company. The shoe, its laces, the rain and the street are drawn by code while you scroll, so nothing here can be bought and nobody got wet.</p>
+    <p><button type="button" class="link" id="again">Take it again</button> A concept by <a href="https://perigeeweb.com">Perigee</a>.</p>
+  </footer>
 </main>
-
-<footer>
-  <div class="wrap"><span>Concept demo by <a href="https://perigeeweb.com">Perigee Studio</a>. KIRO is a fictional brand; product photos are AI generated (Google Flow).</span><span>No real orders are placed.</span></div>
-</footer>
-
-<div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet" aria-label="Shoe details" aria-hidden="true">
-  <button type="button" class="close" id="close">Close</button>
-  <p class="count" id="sCount">01 of 09</p>
-  <h3 id="sName">Nightline</h3>
-  <p class="line" id="sLine"></p>
-  <div class="specs"><div><b id="sWeight"></b>Weight, US 9</div><div><b id="sDrop"></b>Drop</div><div><b id="sUse"></b>Made for</div></div>
-  <fieldset class="sizes" id="sizes"><legend>Size, US men’s</legend></fieldset>
-  <div class="buy"><strong id="sPrice"></strong><button type="button" class="btn" id="add" disabled>Pick a size</button></div>
-</aside>
-<p class="toast" id="toast" role="status"></p>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
-<script src="pile.js" defer></script>
-<script type="module" src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module">
+  import('./film.js');
+</script>
 </body>
 </html>
